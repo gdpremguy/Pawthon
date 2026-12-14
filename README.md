@@ -331,23 +331,3 @@ progress stays separate from the `.exe`.
 
 Share `MyGame.exe` with players; they can launch it on Windows x64 without
 Pawthon or VS Code. Export won't overwrite an existing executable.
-
-## Build from source
-
-You need Go 1.23 or newer to build the interpreter. From the repository root:
-
-```powershell
-go build -o bin/pawthon.exe .
-go test ./...
-```
-
-For development in VS Code, run `code --extensionDevelopmentPath .`. To
-build the Windows x64 extension package, install Node.js and run:
-
-```powershell
-npx @vscode/vsce package --target win32-x64 --no-dependencies --allow-missing-repository --skip-license --no-rewrite-relative-links
-```
-
-On Linux or macOS, build the command-line interpreter with
-`go build -o bin/pawthon .`. Interactive windows, WAV playback, and game
-export currently use the Windows build.
